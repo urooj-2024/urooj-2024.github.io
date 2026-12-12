@@ -109,6 +109,10 @@
   .f.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06221e;border-color:transparent;font-weight:600}
   #pgrid .card{transition:opacity .35s,transform .35s}
   #pgrid .card.hide{display:none}
+  #pgrid{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
+  @media (max-width:520px){#pgrid{grid-template-columns:1fr}}
+  .flow{width:100%;border-radius:12px;border:1px solid var(--line);margin:4px 0 14px;transition:transform .4s}
+  .card:hover .flow{transform:scale(1.02)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -215,54 +219,63 @@
   <div class="grid" id="pgrid">
     <div class="card" data-c="ai dash">
       <div class="meta">AI dashboard · Client: ALUPCO</div>
+      <a href="flows/alupco.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/alupco.svg" alt="ALUPCO AI Profit Analytics Dashboard workflow diagram" loading="lazy"></a>
       <h3>ALUPCO AI Profit Analytics Dashboard</h3>
       <p>Business-analysis dashboard for ALUPCO, a Saudi aluminium manufacturer: revenue and profit, customer profitability (whale curve), segments, tariff and HS-code analysis, AI recommendations you can ask questions to, and a report builder. Arabic/English.</p>
       <div class="chips"><span class="chip">React</span><span class="chip">Supabase</span><span class="chip">Lovable</span><span class="chip">LLM Q&amp;A</span></div>
     </div>
     <div class="card" data-c="ai dash">
       <div class="meta">AI healthcare · Proof of concept</div>
+      <a href="flows/ed-command.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/ed-command.svg" alt="AI Emergency Department Command Center workflow diagram" loading="lazy"></a>
       <h3>AI Emergency Department Command Center</h3>
       <p>Hospital ED dashboard with live patient flow, predicted arrivals by triage level, smart alerts, a clinical decision-support chatbot, and a simulation lab to test arrival rates, staff and beds.</p>
       <div class="chips"><span class="chip">React</span><span class="chip">Predictive analytics</span><span class="chip">AI chatbot</span><span class="chip">Simulation</span></div>
     </div>
     <div class="card" data-c="ai web">
       <div class="meta">AI fintech · Proof of concept</div>
+      <a href="flows/loan.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/loan.svg" alt="AI Loan Platform workflow diagram" loading="lazy"></a>
       <h3>AI Loan Platform</h3>
       <p>Loan web app with step-by-step applications, an AI loan assistant chatbot, and an admin panel for loan performance, processing-time analytics and fraud detection.</p>
       <div class="chips"><span class="chip">React</span><span class="chip">AI assistant</span><span class="chip">Fraud detection</span><span class="chip">Analytics</span></div>
     </div>
     <div class="card" data-c="ai web">
       <div class="meta">EdTech · Client: Aanaab</div>
+      <a href="flows/aanaab.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/aanaab.svg" alt="Aanaab Teacher Development Platform workflow diagram" loading="lazy"></a>
       <h3>Aanaab Teacher Development Platform</h3>
       <p>Arabic/English platform for Aanaab, a Saudi teacher-training provider: course catalogue, learning paths with progress, a jobs board and an AI wellbeing and support chatbot.</p>
       <div class="chips"><span class="chip">React</span><span class="chip">Lovable</span><span class="chip">AI chatbot</span><span class="chip">i18n (AR/EN)</span></div>
     </div>
     <div class="card" data-c="web">
       <div class="meta">HR tech · Client: AZM · Live</div>
+      <a href="flows/azm.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/azm.svg" alt="AZM Careers &amp; Training Program Portal workflow diagram" loading="lazy"></a>
       <h3>AZM Careers &amp; Training Program Portal</h3>
       <p>Live careers site for AZM where candidates browse programs and apply, plus an admin portal to create programs, build custom application forms (Arabic/English), track applications by status and see charts.</p>
       <div class="chips"><span class="chip">React</span><span class="chip">Supabase</span><span class="chip">Form builder</span><span class="chip">Admin portal</span></div>
     </div>
     <div class="card" data-c="auto ai">
       <div class="meta">Automation · AI agent</div>
+      <a href="flows/crm-autoreply.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/crm-autoreply.svg" alt="CRM Overdue-Activity Auto-Reply workflow diagram" loading="lazy"></a>
       <h3>CRM Overdue-Activity Auto-Reply</h3>
       <p>n8n workflow that finds overdue CRM activities in Supabase, has an LLM draft a personalized follow-up email, and sends it through Gmail automatically.</p>
       <div class="chips"><span class="chip">n8n</span><span class="chip">Supabase</span><span class="chip">LLM</span><span class="chip">Gmail API</span><span class="chip">JavaScript</span></div>
     </div>
     <div class="card" data-c="auto ai">
       <div class="meta">Automation · Generative AI</div>
+      <a href="flows/linkedin-engine.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/linkedin-engine.svg" alt="Automated LinkedIn Content Engine workflow diagram" loading="lazy"></a>
       <h3>Automated LinkedIn Content Engine</h3>
       <p>Fully automated pipeline: reads news from RSS, writes a LinkedIn post with ChatGPT, creates an image with DALL-E 3, and publishes it to LinkedIn with no manual step.</p>
       <div class="chips"><span class="chip">Make.com</span><span class="chip">OpenAI GPT</span><span class="chip">DALL-E 3</span><span class="chip">LinkedIn API</span></div>
     </div>
     <div class="card" data-c="ai dash">
       <div class="meta">AI strategy · Client work</div>
+      <a href="flows/ai-readiness.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/ai-readiness.svg" alt="AI Readiness Assessment &amp; Blueprint workflow diagram" loading="lazy"></a>
       <h3>AI Readiness Assessment &amp; Blueprint</h3>
       <p>AI readiness assessment for a utilities company: readiness scores by area, AI use cases (contract monitoring, smart chat) and a plan to move reporting to Power BI.</p>
       <div class="chips"><span class="chip">AI strategy</span><span class="chip">Use-case design</span><span class="chip">Power BI</span></div>
     </div>
     <div class="card" data-c="web">
       <div class="meta">Full-stack web</div>
+      <a href="flows/resta.svg" target="_blank" title="Open the diagram full size"><img class="flow" src="flows/resta.svg" alt="Resta: Restaurant Website workflow diagram" loading="lazy"></a>
       <h3>Resta: Restaurant Website</h3>
       <p>Restaurant site with menu, table booking, newsletter and contact form with map, plus an admin panel to manage content, backed by MySQL.</p>
       <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Admin CRUD</span></div>
