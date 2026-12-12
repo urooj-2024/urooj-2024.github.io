@@ -117,7 +117,7 @@
   <div class="tag"><span class="dot"></span>AI Engineer · Bilytica · Open to opportunities</div>
   <h1>I build <span>production AI systems</span><br>that turn documents into data.</h1>
   <p class="lead" style="margin-bottom:6px">&gt; <span class="typed" id="typed"></span><span class="caret"></span></p>
-  <p class="lead">Document AI, OCR and RAG chatbots, served with vLLM in Docker on GPUs and backed by SQL Server. I focus on AI that runs reliably at scale, not just in notebooks.</p>
+  <p class="lead">I built the Document AI platform for FBR (Federal Board of Revenue, Pakistan): self-deployed OCR models on GPUs with vLLM, a 133-rule classifier and RAG chatbots, backed by SQL Server. I focus on AI that runs reliably at scale, not just in notebooks.</p>
   <div class="btns">
     <a class="btn-primary" href="#work">See my work</a>
     <a class="btn-ghost" href="https://github.com/urooj-2024">GitHub</a>
@@ -137,9 +137,10 @@
   <p class="sub">Client projects are private, so they're described at a high level only.</p>
   <div class="grid">
     <div class="card feature">
-      <div class="meta">Production · Private client work</div>
-      <h3>Large-Scale Document AI Pipeline</h3>
-      <p>An end-to-end system that OCRs scanned public-sector records and classifies every page automatically.</p>
+      <div class="meta">Production · Client: FBR, Federal Board of Revenue</div>
+      <h3>FBR Document AI Platform</h3>
+      <p>I built it end to end. OCR and classification are two separate services, connected through SQL Server: I deployed the OCR model on a GPU server myself, called it from my own OCR worker, stored the results in SQL Server, and connected the classifier pipeline to that database.</p>
+      <img src="fbr-pipeline.svg" alt="FBR Document AI Platform architecture: OCR service and classifier service" style="width:100%;border-radius:12px;margin:16px 0 6px;border:1px solid var(--line)">
       <ul>
         <li>Hundreds of thousands of scanned pages processed</li>
         <li>Surya vision-language OCR served with vLLM in Docker on a GPU server</li>
@@ -149,14 +150,14 @@
       <div class="chips"><span class="chip">Python</span><span class="chip">vLLM</span><span class="chip">Docker</span><span class="chip">CUDA</span><span class="chip">SQL Server</span><span class="chip">Surya OCR</span></div>
     </div>
     <div class="card feature">
-      <div class="meta">Case study · Production · Private client work</div>
+      <div class="meta">Case study · Production · Client: FBR</div>
       <h3>From LLM to Rule Book: re-engineering the page classifier</h3>
       <p>Version 1 sent every page to an LLM (DeepSeek). I rebuilt it as a 133-rule Python classifier and kept the LLM for one job only: reading the employee's name, once per file. The result is cheaper, faster, repeatable and explainable, because every page records the rule that labeled it.</p>
       <div class="chips"><span class="chip">Python</span><span class="chip">Rule engine</span><span class="chip">DeepSeek API</span><span class="chip">SQL Server</span><span class="chip">Docker Compose</span></div>
       <a class="more" href="classifier.html">Read the case study →</a>
     </div>
     <div class="card">
-      <div class="meta">Private client work</div>
+      <div class="meta">Client: FBR · private code</div>
       <h3>AI Document Chatbot (RAG)</h3>
       <p>Retrieval-augmented Q&amp;A over large document collections, with backend APIs, document retrieval and a web frontend, so users get grounded answers from their own documents.</p>
       <div class="chips"><span class="chip">RAG</span><span class="chip">LLMs</span><span class="chip">Vector search</span><span class="chip">REST APIs</span></div>
@@ -203,6 +204,7 @@
   <p class="sub">The tools I use to take AI from prototype to production.</p>
   <div class="skills">
     <div class="card"><h4>AI &amp; GenAI</h4><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI agents</span><span class="chip">LangChain</span><span class="chip">OpenCV</span><span class="chip">OCR / Document AI</span><span class="chip">Vision-language models</span><span class="chip">Model training</span></div></div>
+    <div class="card"><h4>AI-assisted development</h4><div class="chips"><span class="chip">Claude Code</span><span class="chip">Claude</span><span class="chip">Cursor</span><span class="chip">DeepSeek API</span><span class="chip">Prompt engineering</span></div></div>
     <div class="card"><h4>Serving &amp; MLOps</h4><div class="chips"><span class="chip">vLLM</span><span class="chip">Docker</span><span class="chip">NVIDIA GPU / CUDA</span><span class="chip">Linux</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">CI/CD</span></div></div>
     <div class="card"><h4>Backend &amp; Data</h4><div class="chips"><span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">FastAPI</span><span class="chip">SQL Server</span><span class="chip">SQL &amp; DB migration</span></div></div>
     <div class="card"><h4>Apps &amp; Analytics</h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Power BI</span><span class="chip">Pandas</span></div></div>
@@ -217,10 +219,11 @@
       <h3>AI Engineer · Bilytica</h3>
       <div class="when">2025 – Present · Pakistan</div>
       <ul>
-        <li>Built and run a production OCR and document classification pipeline over hundreds of thousands of scanned pages.</li>
-        <li>Deployed vision-language OCR models with vLLM in Docker on GPU infrastructure.</li>
+        <li>Built the FBR (Federal Board of Revenue) Document AI platform: production OCR and page classification over hundreds of thousands of scanned pages.</li>
+        <li>Self-deployed the Surya OCR model with vLLM in Docker on an NVIDIA GPU server, and wrote the parallel OCR worker that calls it.</li>
         <li>Replaced per-page LLM (DeepSeek) classification with a 133-rule Python classifier, cutting LLM calls to one per file and making every label traceable (<a href="classifier.html">case study</a>).</li>
-        <li>Built a RAG-based document chatbot (retrieval backend, APIs and web frontend).</li>
+        <li>Built a RAG-based document chatbot for FBR (retrieval backend, APIs and web frontend).</li>
+        <li>Use Claude Code and Cursor daily to design, build and debug production code faster.</li>
         <li>Delivered Urdu and Arabic OCR with RTL-aware PDF and Word export.</li>
       </ul>
     </div>
