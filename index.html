@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urooj Sohail · AI Engineer</title>
+<meta name="description" content="Urooj Sohail, AI Engineer: Document AI, OCR, RAG and LLM serving with vLLM, Docker and PostgreSQL.">
+<meta property="og:title" content="Urooj Sohail · AI Engineer">
+<meta property="og:description" content="Production Document AI, OCR, RAG chatbots and LLM serving.">
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#111827; --card:#141b2a; --line:#22304a;
+    --text:#e6ebf5; --muted:#93a1ba; --accent:#5eead4; --accent2:#818cf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font-weight:700;color:var(--text)}
+  nav .links a{color:var(--muted);margin-left:22px;font-size:.93rem}
+  nav .links a:hover{color:var(--text);text-decoration:none}
+  header{padding:96px 0 72px}
+  .tag{display:inline-block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:4px 12px;border-radius:999px;margin-bottom:22px}
+  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.15;font-weight:800}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:680px;margin:20px 0 30px}
+  .btns a{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;margin:0 10px 10px 0}
+  .btn-primary{background:var(--accent);color:#06221e}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btns a:hover{text-decoration:none;opacity:.9}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:48px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:1.5rem;color:var(--text)}
+  .stat small{color:var(--muted)}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.6rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+  .card h3{font-size:1.1rem;margin-bottom:6px}
+  .card .meta{font-size:.8rem;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.95rem;flex:1}
+  .card ul{color:var(--muted);font-size:.93rem;margin:8px 0 0 18px}
+  .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--text)}
+  .card .more{margin-top:14px;font-weight:600;font-size:.9rem}
+  .feature{grid-column:1/-1}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .skills h4{font-size:.95rem;margin-bottom:10px;color:var(--accent)}
+  .timeline{border-left:2px solid var(--line);padding-left:24px}
+  .tl-item{position:relative;margin-bottom:30px}
+  .tl-item::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .tl-item h3{font-size:1.1rem}
+  .tl-item .when{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+  .tl-item ul{color:var(--muted);margin-left:18px}
+  footer{padding:48px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+  .contact a{display:inline-block;margin:8px 10px;padding:10px 18px;border:1px solid var(--line);border-radius:10px;color:var(--text)}
+  @media (max-width:640px){nav .links a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#">Urooj Sohail</a>
+  <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="tag">AI Engineer · Bilytica</div>
+  <h1>I build <span>production AI systems</span><br>that turn documents into data.</h1>
+  <p class="lead">Document AI, OCR and RAG chatbots, served with vLLM in Docker on GPUs and backed by PostgreSQL. I focus on AI that runs reliably at scale, not just in notebooks.</p>
+  <div class="btns">
+    <a class="btn-primary" href="#work">See my work</a>
+    <a class="btn-ghost" href="https://github.com/urooj-2024">GitHub</a>
+    <a class="btn-ghost" href="https://www.linkedin.com/in/urooj-sohail-7ab089317/">LinkedIn</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>100,000s</b><small>scanned pages processed by OCR</small></div>
+    <div class="stat"><b>50+</b><small>classification rules, regression-tested</small></div>
+    <div class="stat"><b>vLLM · GPU</b><small>model serving in Docker</small></div>
+    <div class="stat"><b>Urdu · Arabic</b><small>right-to-left OCR and export</small></div>
+  </div>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <h2>Featured work</h2>
+  <p class="sub">Client projects are private, so they're described at a high level only.</p>
+  <div class="grid">
+    <div class="card feature">
+      <div class="meta">Production · Private client work</div>
+      <h3>Large-Scale Document AI Pipeline</h3>
+      <p>An end-to-end system that OCRs scanned public-sector records and classifies every page automatically.</p>
+      <ul>
+        <li>Hundreds of thousands of scanned pages processed</li>
+        <li>Surya vision-language OCR served with vLLM in Docker on a GPU server</li>
+        <li>Results and metadata stored in PostgreSQL</li>
+        <li>"Rule Book" classifier with 50+ prioritized fallback rules, tested against database snapshots before each release</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">vLLM</span><span class="chip">Docker</span><span class="chip">CUDA</span><span class="chip">PostgreSQL</span><span class="chip">Surya OCR</span></div>
+    </div>
+    <div class="card">
+      <div class="meta">Private client work</div>
+      <h3>AI Document Chatbot (RAG)</h3>
+      <p>Retrieval-augmented Q&amp;A over large document collections, with backend APIs, document retrieval and a web frontend, so users get grounded answers from their own documents.</p>
+      <div class="chips"><span class="chip">RAG</span><span class="chip">LLMs</span><span class="chip">Vector search</span><span class="chip">REST APIs</span></div>
+    </div>
+    <div class="card">
+      <div class="meta">Private</div>
+      <h3>Urdu &amp; Arabic Book OCR</h3>
+      <p>OCR for right-to-left Urdu and Arabic books, exported to correctly formatted RTL PDF and Word documents.</p>
+      <div class="chips"><span class="chip">OCR</span><span class="chip">RTL text</span><span class="chip">PDF / DOCX</span></div>
+    </div>
+    <div class="card">
+      <div class="meta">Mobile app · Open source</div>
+      <h3>Cosmochic</h3>
+      <p>An AI-powered beauty and makeup app with a chatbot that gives personalized beauty advice.</p>
+      <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Conversational AI</span></div>
+      <a class="more" href="https://github.com/urooj-2024/Cosmochic">View code →</a>
+    </div>
+    <div class="card">
+      <div class="meta">Full-stack · Open source</div>
+      <h3>DocMangSys</h3>
+      <p>A full-stack app to upload, organize and find documents.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Full-stack</span></div>
+      <a class="more" href="https://github.com/urooj-2024/DocMangSys">View code →</a>
+    </div>
+    <div class="card">
+      <div class="meta">Analytics · Open source</div>
+      <h3>Power BI Dashboards</h3>
+      <p>Interactive dashboards for sales analysis, KPIs and business insights.</p>
+      <div class="chips"><span class="chip">Power BI</span><span class="chip">Data modeling</span></div>
+      <a class="more" href="https://github.com/urooj-2024/POWER-BI">View code →</a>
+    </div>
+    <div class="card">
+      <div class="meta">Game AI · Open source</div>
+      <h3>ChessGame</h3>
+      <p>A playable chess game in Python with a computer (AI) opponent.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Game AI</span></div>
+      <a class="more" href="https://github.com/urooj-2024/ChessGame">View code →</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">The tools I use to take AI from prototype to production.</p>
+  <div class="skills">
+    <div class="card"><h4>AI &amp; GenAI</h4><div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI agents</span><span class="chip">OCR / Document AI</span><span class="chip">Vision-language models</span><span class="chip">Model training</span></div></div>
+    <div class="card"><h4>Serving &amp; MLOps</h4><div class="chips"><span class="chip">vLLM</span><span class="chip">Docker</span><span class="chip">NVIDIA GPU / CUDA</span><span class="chip">Linux</span><span class="chip">Git</span></div></div>
+    <div class="card"><h4>Backend &amp; Data</h4><div class="chips"><span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">SQL &amp; DB migration</span></div></div>
+    <div class="card"><h4>Apps &amp; Analytics</h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Power BI</span><span class="chip">Pandas</span></div></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience &amp; education</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <h3>AI Engineer · Bilytica</h3>
+      <div class="when">2025 – Present · Pakistan</div>
+      <ul>
+        <li>Built and run a production OCR and document classification pipeline over hundreds of thousands of scanned pages.</li>
+        <li>Deployed vision-language OCR models with vLLM in Docker on GPU infrastructure.</li>
+        <li>Designed a 50+ rule classification engine with snapshot-based regression testing on PostgreSQL.</li>
+        <li>Built a RAG-based document chatbot (retrieval backend, APIs and web frontend).</li>
+        <li>Delivered Urdu and Arabic OCR with RTL-aware PDF and Word export.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <h3>COMSATS University Islamabad</h3>
+      <div class="when">Education</div>
+    </div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2 style="color:var(--text)">Let's work together</h2>
+  <p style="margin:8px 0 18px">Open to AI Engineering roles and collaborations in Document AI, LLMs and production ML.</p>
+  <div class="contact">
+    <a href="https://www.linkedin.com/in/urooj-sohail-7ab089317/">LinkedIn</a>
+    <a href="https://github.com/urooj-2024">GitHub</a>
+  </div>
+  <p style="margin-top:28px;font-size:.85rem">© 2026 Urooj Sohail</p>
+</div></footer>
+</body>
+</html>
