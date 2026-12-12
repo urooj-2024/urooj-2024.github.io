@@ -84,9 +84,9 @@
 </div></nav>
 
 <header><div class="blob"></div><div class="wrap">
-  <div class="tag">Case study · Production · Private client work</div>
+  <div class="tag">Case study · Production · Client: FBR, Federal Board of Revenue</div>
   <h1>From LLM to <span>Rule Book</span>:<br>re-engineering a document classifier</h1>
-  <p class="lead">Every scanned page in a large archive of government employee records needed a category. The first version asked an LLM (DeepSeek) about every single page. I replaced that with a 133-rule classifier written in Python, and kept the LLM for the one task it is really needed for.</p>
+  <p class="lead">Every scanned page in FBR's large archive of scanned employee records needed a category. The first version asked an LLM (DeepSeek) about every single page. I replaced that with a 133-rule classifier written in Python, and kept the LLM for the one task it is really needed for.</p>
   <div class="kpis">
     <div class="kpi"><b><span data-count="133">133</span></b><small>classification rules in 13 rule families</small></div>
     <div class="kpi"><b>1 per file</b><small>LLM calls, down from 1 per page</small></div>
@@ -119,6 +119,12 @@
       </ul>
     </div>
   </div>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <h2>The full platform</h2>
+  <p class="muted">The classifier is one of two separate services. The OCR service runs a model I deployed on a GPU server; the classifier picks up its results from SQL Server.</p>
+  <img src="fbr-pipeline.svg" alt="FBR Document AI Platform architecture" style="width:100%;border-radius:14px;border:1px solid var(--line)">
 </div></section>
 
 <section class="reveal"><div class="wrap">
@@ -178,7 +184,7 @@
   <h2>What I learned</h2>
   <p>LLMs are great at reading messy text, but you don't need one for every decision. When the categories are known and the documents follow patterns, a well-tested rule engine is cheaper, faster, repeatable and easier to explain. The best result came from mixing the two: rules for classification, and the LLM only for the hard extraction step.</p>
   <p class="muted"><b>Stack:</b> Python · regex and text normalization · DeepSeek API (OpenAI-compatible client) · SQL Server / pyodbc · pandas · Docker Compose · Surya OCR (upstream)</p>
-  <div class="note">This is client work, so the code and data are private. This page describes the design only: no client data, names or internal details.</div>
+  <div class="note">This is client work for FBR, so the code and data are private. This page describes the design only: no client data or internal details.</div>
 </div></section>
 
 <footer><div class="wrap">
