@@ -125,7 +125,7 @@
   </div>
   <div class="stats">
     <div class="stat"><b><span data-count="100000" data-suffix="+">100,000+</span></b><small>scanned pages processed by OCR</small></div>
-    <div class="stat"><b><span data-count="50" data-suffix="+">50+</span></b><small>classification rules, regression-tested</small></div>
+    <div class="stat"><b><span data-count="133">133</span></b><small>classification rules, regression-tested</small></div>
     <div class="stat"><b>vLLM · GPU</b><small>model serving in Docker</small></div>
     <div class="stat"><b>Urdu · Arabic</b><small>right-to-left OCR and export</small></div>
     <div class="stat"><b>HCCDA-AI</b><small>Huawei Cloud certified (AI)</small></div>
@@ -144,9 +144,16 @@
         <li>Hundreds of thousands of scanned pages processed</li>
         <li>Surya vision-language OCR served with vLLM in Docker on a GPU server</li>
         <li>Results and metadata stored in PostgreSQL</li>
-        <li>"Rule Book" classifier with 50+ prioritized fallback rules, tested against database snapshots before each release</li>
+        <li>"Rule Book" classifier with 133 prioritized rules that replaced per-page LLM calls</li>
       </ul>
       <div class="chips"><span class="chip">Python</span><span class="chip">vLLM</span><span class="chip">Docker</span><span class="chip">CUDA</span><span class="chip">PostgreSQL</span><span class="chip">Surya OCR</span></div>
+    </div>
+    <div class="card feature">
+      <div class="meta">Case study · Production · Private client work</div>
+      <h3>From LLM to Rule Book: re-engineering the page classifier</h3>
+      <p>Version 1 sent every page to an LLM (DeepSeek). I rebuilt it as a 133-rule Python classifier and kept the LLM for one job only: reading the employee's name, once per file. The result is cheaper, faster, repeatable and explainable, because every page records the rule that labeled it.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Rule engine</span><span class="chip">DeepSeek API</span><span class="chip">SQL Server</span><span class="chip">Docker Compose</span></div>
+      <a class="more" href="classifier.html">Read the case study →</a>
     </div>
     <div class="card">
       <div class="meta">Private client work</div>
@@ -212,7 +219,7 @@
       <ul>
         <li>Built and run a production OCR and document classification pipeline over hundreds of thousands of scanned pages.</li>
         <li>Deployed vision-language OCR models with vLLM in Docker on GPU infrastructure.</li>
-        <li>Designed a 50+ rule classification engine with snapshot-based regression testing on PostgreSQL.</li>
+        <li>Replaced per-page LLM (DeepSeek) classification with a 133-rule Python classifier, cutting LLM calls to one per file and making every label traceable (<a href="classifier.html">case study</a>).</li>
         <li>Built a RAG-based document chatbot (retrieval backend, APIs and web frontend).</li>
         <li>Delivered Urdu and Arabic OCR with RTL-aware PDF and Word export.</li>
       </ul>
