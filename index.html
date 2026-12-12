@@ -60,17 +60,63 @@
   footer{padding:48px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
   .contact a{display:inline-block;margin:8px 10px;padding:10px 18px;border:1px solid var(--line);border-radius:10px;color:var(--text)}
   @media (max-width:640px){nav .links a:not(:last-child){display:none}}
+
+  /* ---------- light theme ---------- */
+  html[data-theme="light"]{--bg:#f6f8fc;--bg2:#eef2f8;--card:#ffffff;--line:#dbe3ef;--text:#0f172a;--muted:#55627a;--accent:#0d9488;--accent2:#6366f1}
+  html[data-theme="light"] nav{background:rgba(246,248,252,.85)}
+  html[data-theme="light"] .btn-primary{color:#fff}
+  body{transition:background .4s,color .4s}
+  /* ---------- scroll progress ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50}
+  /* ---------- hero canvas + blobs ---------- */
+  header{position:relative;overflow:hidden}
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+  header .wrap{position:relative;z-index:1}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;z-index:0;animation:float 14s ease-in-out infinite}
+  .b1{width:380px;height:380px;background:var(--accent);top:-120px;right:-80px}
+  .b2{width:320px;height:320px;background:var(--accent2);bottom:-140px;left:-100px;animation-delay:-7s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.12)}}
+  h1 span{background-size:200% auto;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .typed{color:var(--accent);font-family:"Fira Code",Consolas,monospace}
+  .caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .tag .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:8px;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ping 2s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* ---------- cards: spotlight + lift + gradient border ---------- */
+  .card,.stat{position:relative;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(94,234,212,.12),transparent 40%)}
+  .card:hover::before{opacity:1}
+  .card:hover,.stat:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 12px 40px -12px rgba(94,234,212,.35)}
+  .feature{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--accent),var(--accent2),var(--accent)) border-box;background-size:auto,200% 200%;animation:border 6s linear infinite}
+  @keyframes border{to{background-position:0 0,200% 0}}
+  .chip{transition:background .2s,color .2s}
+  .chip:hover{background:var(--accent);color:#06221e}
+  /* ---------- theme toggle ---------- */
+  #theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;margin-left:18px;cursor:pointer;font-size:1rem}
+  #theme:hover{border-color:var(--accent)}
+  nav .links{display:flex;align-items:center}
+  /* ---------- back to top ---------- */
+  #top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06221e;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+  #top.show{opacity:1;pointer-events:auto}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <nav><div class="wrap">
   <a class="logo" href="#">Urooj Sohail</a>
-  <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a><button id="theme" aria-label="Toggle light and dark theme">☀️</button></div>
 </div></nav>
 
-<header><div class="wrap">
-  <div class="tag">AI Engineer · Bilytica</div>
+<header><canvas id="net" aria-hidden="true"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="wrap">
+  <div class="tag"><span class="dot"></span>AI Engineer · Bilytica · Open to opportunities</div>
   <h1>I build <span>production AI systems</span><br>that turn documents into data.</h1>
+  <p class="lead" style="margin-bottom:6px">&gt; <span class="typed" id="typed"></span><span class="caret"></span></p>
   <p class="lead">Document AI, OCR and RAG chatbots, served with vLLM in Docker on GPUs and backed by PostgreSQL. I focus on AI that runs reliably at scale, not just in notebooks.</p>
   <div class="btns">
     <a class="btn-primary" href="#work">See my work</a>
@@ -78,8 +124,8 @@
     <a class="btn-ghost" href="https://www.linkedin.com/in/urooj-sohail-7ab089317/">LinkedIn</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>100,000s</b><small>scanned pages processed by OCR</small></div>
-    <div class="stat"><b>50+</b><small>classification rules, regression-tested</small></div>
+    <div class="stat"><b><span data-count="100000" data-suffix="+">100,000+</span></b><small>scanned pages processed by OCR</small></div>
+    <div class="stat"><b><span data-count="50" data-suffix="+">50+</span></b><small>classification rules, regression-tested</small></div>
     <div class="stat"><b>vLLM · GPU</b><small>model serving in Docker</small></div>
     <div class="stat"><b>Urdu · Arabic</b><small>right-to-left OCR and export</small></div>
     <div class="stat"><b>HCCDA-AI</b><small>Huawei Cloud certified (AI)</small></div>
@@ -212,5 +258,95 @@
   </div>
   <p style="margin-top:28px;font-size:.85rem">© 2026 Urooj Sohail</p>
 </div></footer>
+<button id="top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // theme toggle (remembers choice)
+  const tbtn = document.getElementById('theme');
+  const setTheme = t => { root.dataset.theme = t; tbtn.textContent = t === 'light' ? '🌙' : '☀️'; localStorage.setItem('theme', t); };
+  setTheme(localStorage.getItem('theme') || 'dark');
+  tbtn.onclick = () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+
+  // scroll progress + back-to-top
+  const bar = document.getElementById('progress'), top = document.getElementById('top');
+  addEventListener('scroll', () => {
+    const h = document.body.scrollHeight - innerHeight;
+    bar.style.width = (scrollY / h * 100) + '%';
+    top.classList.toggle('show', scrollY > 600);
+  }, {passive:true});
+  top.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+  // typing effect
+  const lines = ['Document AI pipelines at scale', 'vLLM model serving on GPUs', 'RAG chatbots over documents', 'Urdu & Arabic OCR', 'Huawei Cloud Certified · HCCDA-AI'];
+  const el = document.getElementById('typed');
+  if (reduce) { el.textContent = lines[0]; } else {
+    let li = 0, ci = 0, del = false;
+    (function tick(){
+      const w = lines[li];
+      el.textContent = w.slice(0, ci);
+      if (!del && ci < w.length) ci++;
+      else if (!del) { del = true; return setTimeout(tick, 1400); }
+      else if (ci > 0) ci--;
+      else { del = false; li = (li + 1) % lines.length; }
+      setTimeout(tick, del ? 35 : 70);
+    })();
+  }
+
+  // reveal on scroll + count-up
+  document.querySelectorAll('section h2, section .sub, .card, .stat, .tl-item').forEach((e,i) => { e.classList.add('reveal'); e.style.transitionDelay = (i % 4) * 80 + 'ms'; });
+  const countUp = e => {
+    const end = +e.dataset.count, suf = e.dataset.suffix || '', t0 = performance.now();
+    (function f(t){ const p = Math.min((t - t0) / 1600, 1), v = Math.floor(end * (1 - Math.pow(1 - p, 3)));
+      e.textContent = v.toLocaleString() + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(f); })(t0);
+  };
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return;
+    x.target.classList.add('in');
+    x.target.querySelectorAll('[data-count]').forEach(c => { if (!reduce) countUp(c); });
+    io.unobserve(x.target);
+  }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+
+  // spotlight that follows the mouse on cards
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('mousemove', ev => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+  }));
+
+  // neural-network particle background in the hero
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  let W, H, pts = [], mouse = {x:-999, y:-999};
+  const size = () => { W = cv.width = cv.offsetWidth * devicePixelRatio; H = cv.height = cv.offsetHeight * devicePixelRatio;
+    const n = Math.min(80, Math.floor(W * H / (16000 * devicePixelRatio * devicePixelRatio)));
+    pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4*devicePixelRatio, vy:(Math.random()-.5)*.4*devicePixelRatio})); };
+  size(); addEventListener('resize', size);
+  cv.parentElement.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouse = {x:(e.clientX-r.left)*devicePixelRatio, y:(e.clientY-r.top)*devicePixelRatio}; });
+  cv.parentElement.addEventListener('mouseleave', () => mouse = {x:-999, y:-999});
+  const D = 130 * devicePixelRatio;
+  function draw(){
+    const ac = getComputedStyle(root).getPropertyValue('--accent').trim();
+    ctx.clearRect(0,0,W,H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+      if (dm < D) { p.x += (p.x - mouse.x) / dm * .6; p.y += (p.y - mouse.y) / dm * .6; }
+      ctx.fillStyle = ac; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 * devicePixelRatio, 0, 7); ctx.fill();
+    }
+    ctx.strokeStyle = ac;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+      if (d < D) { ctx.globalAlpha = (1 - d / D) * .5; ctx.lineWidth = devicePixelRatio * .8; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
 </body>
 </html>
