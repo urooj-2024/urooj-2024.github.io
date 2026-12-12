@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case study: From LLM to Rule Book · Urooj Sohail</title>
+<meta name="description" content="How I replaced per-page LLM calls with a 133-rule, explainable document classifier running in production.">
+<style>
+  :root{--bg:#0b0f17;--bg2:#111827;--card:#141b2a;--line:#22304a;--text:#e6ebf5;--muted:#93a1ba;--accent:#5eead4;--accent2:#818cf8;--warn:#f59e0b;--bad:#f87171}
+  html[data-theme="light"]{--bg:#f6f8fc;--bg2:#eef2f8;--card:#fff;--line:#dbe3ef;--text:#0f172a;--muted:#55627a;--accent:#0d9488;--accent2:#6366f1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background-color .4s}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav b{color:var(--text)}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50}
+  header{padding:80px 0 50px;position:relative;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;width:360px;height:360px;background:var(--accent2);top:-140px;right:-100px;animation:float 14s ease-in-out infinite}
+  @keyframes float{50%{transform:translate(-40px,30px) scale(1.1)}}
+  .tag{display:inline-block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:4px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.15;font-weight:800;position:relative}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .lead{color:var(--muted);font-size:1.12rem;margin-top:18px;max-width:720px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:38px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .3s,border-color .3s}
+  .kpi:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .kpi b{display:block;font-size:1.45rem}
+  .kpi small{color:var(--muted)}
+  section{padding:54px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.5rem;margin-bottom:14px}
+  p{margin-bottom:14px}
+  .muted{color:var(--muted)}
+  /* before/after */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.vs{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .panel h3{margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .pill{font-size:.72rem;padding:2px 10px;border-radius:999px;font-weight:700;letter-spacing:.05em}
+  .p-old{background:rgba(248,113,113,.15);color:var(--bad)}
+  .p-new{background:rgba(94,234,212,.15);color:var(--accent)}
+  .panel ul{list-style:none}
+  .panel li{padding:7px 0 7px 26px;position:relative;color:var(--muted);border-bottom:1px dashed var(--line)}
+  .panel li:last-child{border-bottom:none}
+  .old li::before{content:"✕";position:absolute;left:0;color:var(--bad);font-weight:700}
+  .new li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .new{border-color:var(--accent);box-shadow:0 10px 40px -18px rgba(94,234,212,.5)}
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;min-width:130px;text-align:center}
+  .step small{display:block;color:var(--muted);font-size:.78rem}
+  .step.hl{border-color:var(--accent)}
+  .step.llm{border-color:var(--accent2)}
+  .arrow{color:var(--accent);font-size:1.3rem;position:relative}
+  .arrow::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform-origin:left;animation:dash 1.8s ease-in-out infinite}
+  @keyframes dash{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1);opacity:0}}
+  .flow-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:22px}
+  /* rule families */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{font-size:.82rem;padding:5px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);transition:all .2s}
+  .chip:hover{background:var(--accent);color:#06221e;border-color:var(--accent)}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .3s,border-color .3s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card h4{margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.94rem;margin:0}
+  pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-family:"Fira Code",Consolas,monospace;font-size:.85rem;color:var(--text)}
+  .k{color:var(--accent2)}.s{color:var(--accent)}.c{color:var(--muted)}
+  .note{border-left:3px solid var(--warn);padding:10px 16px;background:var(--card);border-radius:0 10px 10px 0;color:var(--muted);font-size:.92rem}
+  footer{padding:40px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+  #theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer;margin-left:14px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav><div class="wrap">
+  <a href="index.html">← <b>Urooj Sohail</b></a>
+  <div><a href="index.html#work">All work</a><button id="theme" aria-label="Toggle light and dark theme">☀️</button></div>
+</div></nav>
+
+<header><div class="blob"></div><div class="wrap">
+  <div class="tag">Case study · Production · Private client work</div>
+  <h1>From LLM to <span>Rule Book</span>:<br>re-engineering a document classifier</h1>
+  <p class="lead">Every scanned page in a large archive of government employee records needed a category. The first version asked an LLM (DeepSeek) about every single page. I replaced that with a 133-rule classifier written in Python, and kept the LLM for the one task it is really needed for.</p>
+  <div class="kpis">
+    <div class="kpi"><b><span data-count="133">133</span></b><small>classification rules in 13 rule families</small></div>
+    <div class="kpi"><b>1 per file</b><small>LLM calls, down from 1 per page</small></div>
+    <div class="kpi"><b>100%</b><small>traceable: every label names the rule that set it</small></div>
+    <div class="kpi"><b>Same input → same output</b><small>deterministic, so it can be regression-tested</small></div>
+  </div>
+</div></header>
+
+<section class="reveal"><div class="wrap">
+  <h2>Before and after</h2>
+  <div class="vs">
+    <div class="panel old">
+      <h3>v1 · LLM on every page <span class="pill p-old">BEFORE</span></h3>
+      <ul>
+        <li>One DeepSeek API call for each page</li>
+        <li>Cost and time grow with every page</li>
+        <li>Several API keys and queue workers to stay under rate limits</li>
+        <li>The same page could get a different answer on another run</li>
+        <li>Hard to test, and hard to explain why a page got its label</li>
+      </ul>
+    </div>
+    <div class="panel new">
+      <h3>v2 · Rule Book + targeted LLM <span class="pill p-new">NOW</span></h3>
+      <ul>
+        <li>Pages are classified in plain Python code: no API call, no GPU</li>
+        <li>The LLM is used only to read the employee's name: one call per file</li>
+        <li>The ID number comes from the file name and is checked against the OCR text</li>
+        <li>Deterministic and explainable: each page stores <code>rule:&lt;rule_id&gt;</code></li>
+        <li>Tested against saved OCR text and database snapshots before every release</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <h2>How the pipeline works now</h2>
+  <p class="muted">A queue-driven batch pipeline, packaged with Docker Compose.</p>
+
+  <div class="flow-label">Step 1 · Identity (per file)</div>
+  <div class="flow">
+    <div class="step">Queue job<small>pending file</small></div><span class="arrow">→</span>
+    <div class="step">OCR text<small>all pages</small></div><span class="arrow">→</span>
+    <div class="step">ID number<small>file name, checked in OCR</small></div><span class="arrow">→</span>
+    <div class="step llm">Employee name<small>1 LLM call</small></div>
+  </div>
+
+  <div class="flow-label">Step 2 · Classify (per page)</div>
+  <div class="flow">
+    <div class="step">Normalize text<small>clean OCR noise</small></div><span class="arrow">→</span>
+    <div class="step hl">Rule Book<small>133 prioritized rules</small></div><span class="arrow">→</span>
+    <div class="step">Continuation<small>multi-page documents</small></div><span class="arrow">→</span>
+    <div class="step">Fallback<small>"uncategorized" for review</small></div><span class="arrow">→</span>
+    <div class="step">Database<small>one transaction</small></div>
+  </div>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <h2>Inside the Rule Book</h2>
+  <p>Rules are grouped by document family. Each rule is a small Python function that reads the zones of a page (heading, subject line, opening lines, full text) and returns a <b>two-level label</b>: the exact document type and its main category. A registry runs the rules in a fixed priority order, so specific rules win over general ones. A blank-page rule and continuation logic handle the pages in between.</p>
+  <div class="chips">
+    <span class="chip">Appointment &amp; joining</span><span class="chip">Transfer &amp; posting</span><span class="chip">Promotion</span>
+    <span class="chip">Pay &amp; allowances</span><span class="chip">Leave</span><span class="chip">Medical</span><span class="chip">Training</span>
+    <span class="chip">Charge assumption</span><span class="chip">NOC &amp; deputation</span><span class="chip">Legal &amp; complaints</span>
+    <span class="chip">Efficiency &amp; discipline</span><span class="chip">Identity &amp; education docs</span><span class="chip">Other</span>
+  </div>
+  <p style="margin-top:18px" class="muted">A simplified example of what one rule looks like (not the real client rule):</p>
+<pre><span class="c"># illustrative only</span>
+<span class="k">def</span> heading_leave_application(text, subject, opening, head):
+    <span class="k">if</span> <span class="s">"leave application"</span> <span class="k">in</span> subject:
+        <span class="k">return</span> named(<span class="s">"heading_leave_application"</span>,   <span class="c"># rule id, saved with the page</span>
+                     <span class="s">"Leave Application"</span>,           <span class="c"># document type</span>
+                     <span class="s">"Leave"</span>)                       <span class="c"># main category</span>
+    <span class="k">return</span> None                                   <span class="c"># no match: try the next rule</span></pre>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <h2>Engineering for production</h2>
+  <div class="grid3">
+    <div class="card"><h4>🔁 Safe re-runs</h4><p>Files already processed are skipped, and the result rows and queue status are written in one transaction: both are saved or neither is.</p></div>
+    <div class="card"><h4>🧪 Staged testing</h4><p>Local OCR text with no database or API, then a few paid LLM calls, then real files, then a read-only queue run, then a database dry run that is rolled back, then a small pilot, and only then the full run.</p></div>
+    <div class="card"><h4>🔍 Uncategorized review loop</h4><p>Pages no rule matches are collected for review. New rules are written from them, which keeps improving coverage over time.</p></div>
+    <div class="card"><h4>🐳 Packaged with Docker</h4><p>Runs with Docker Compose next to the OCR backend. Settings and secrets come from environment variables.</p></div>
+    <div class="card"><h4>🗄️ Database</h4><p>SQL Server through pyodbc. Source databases are read only; the pipeline writes only to its own database.</p></div>
+    <div class="card"><h4>📈 Explainable output</h4><p>Every page keeps the ID of the rule that labeled it, so a wrong label can be traced to one rule and fixed.</p></div>
+  </div>
+</div></section>
+
+<section class="reveal"><div class="wrap">
+  <h2>What I learned</h2>
+  <p>LLMs are great at reading messy text, but you don't need one for every decision. When the categories are known and the documents follow patterns, a well-tested rule engine is cheaper, faster, repeatable and easier to explain. The best result came from mixing the two: rules for classification, and the LLM only for the hard extraction step.</p>
+  <p class="muted"><b>Stack:</b> Python · regex and text normalization · DeepSeek API (OpenAI-compatible client) · SQL Server / pyodbc · pandas · Docker Compose · Surya OCR (upstream)</p>
+  <div class="note">This is client work, so the code and data are private. This page describes the design only: no client data, names or internal details.</div>
+</div></section>
+
+<footer><div class="wrap">
+  <a href="index.html">← Back to portfolio</a> · <a href="https://www.linkedin.com/in/urooj-sohail-7ab089317/">LinkedIn</a> · <a href="https://github.com/urooj-2024">GitHub</a>
+</div></footer>
+
+<script>
+(function(){
+  const R=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t=document.getElementById('theme');
+  const set=v=>{R.dataset.theme=v;t.textContent=v==='light'?'🌙':'☀️';localStorage.setItem('theme',v)};
+  set(localStorage.getItem('theme')||'dark'); t.onclick=()=>set(R.dataset.theme==='light'?'dark':'light');
+  const bar=document.getElementById('progress');
+  addEventListener('scroll',()=>{bar.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+  if(!reduce) document.querySelectorAll('[data-count]').forEach(e=>{const end=+e.dataset.count,t0=performance.now();
+    (function f(n){const p=Math.min((n-t0)/1500,1);e.textContent=Math.floor(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
+})();
+</script>
+</body>
+</html>
